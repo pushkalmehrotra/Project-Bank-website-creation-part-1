@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@400;600&display=swap" rel="stylesheet" />
+    <title>Simple Banking Website</title>
+    <style>
+        body {
+            font-family: 'Baloo Tamma 2', cursive;
+            background-color: #f0f8ff;
+        }
+        .navigation {
+            background-color: #003366;
+            padding: 15px;
+        }
+        .navigation a {
+            color: white;
+            margin: 0 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .navigation a:hover {
+            color: #ffcc00;
+            text-decoration: none;
+        }
+        .card {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+        footer {
+            background-color: #003366;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 40px;
+        }
+        .balance {
+            font-size: 32px;
+            color: green;
+            font-weight: bold;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<div class="navigation text-center">
+    <a href="#login">Login</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#transactions">Transactions</a>
+    <a href="#profile">Profile</a>
+    <a href="#login" onclick="logout()">Logout</a>
+</div>
+
+<!-- Dashboard Section -->
+<section id="dashboard" class="container mt-5" hidden>
+    <h2 class="text-center mb-4">Bank Dashboard</h2>
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card p-4 text-center">
+                <h4>Account Balance</h4>
+                <p class="balance">₹ 25,000</p>
+                <p>Account Holder: <strong>Customer Name</strong></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Login Section -->
+<section id="login" class="container mt-5">
+    <h2 class="text-center mb-4">Login</h2>
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <div class="card p-4">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="loginName" class="form-control" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" class="form-control" placeholder="Enter password">
+                </div>
+                <button class="btn btn-primary btn-block" onclick="login()">Login</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Transactions Section -->
+<section id="transactions" class="container mt-5" hidden>
+    <h2 class="text-center mb-4">Recent Transactions</h2>
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card p-3">
+                <table class="table table-bordered">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>10 Sep 2025</td><td>ATM Withdrawal</td><td>- ₹2,000</td><td>Debited</td></tr>
+                        <tr><td>08 Sep 2025</td><td>Salary Credit</td><td>+ ₹30,000</td><td>Credited</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Logout Section -->
+
+
+<!-- Profile Section -->
+<section id="profile" class="container mt-5" hidden>
+    <h2 class="text-center mb-4">Account Holder Details</h2>
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card p-4">
+                <p><strong>Name:</strong> Customer Name</p>
+                <p><strong>Bank:</strong> Secure Bank</p>
+                <p><strong>Account Type:</strong> Savings</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2025 Secure Bank | Simple Banking Website</p>
+</footer>
+
+
+<script>
+function login() {
+    const name = document.getElementById('loginName').value;
+    if (name === '') {
+        alert('Please enter your name');
+        return;
+    }
+    document.getElementById('dashboard').hidden = false;
+    document.getElementById('transactions').hidden = false;
+    document.getElementById('profile').hidden = false;
+    document.getElementById('login').hidden = true;
+}
+
+function logout() {
+    document.getElementById('dashboard').hidden = true;
+    document.getElementById('transactions').hidden = true;
+    document.getElementById('profile').hidden = true;
+    document.getElementById('login').hidden = false;
+}
+</script>
+</body>
+</html>
